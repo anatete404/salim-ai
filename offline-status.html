@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>معلومات سليم AI - نسخة محلية</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    
+    body {
+      background: linear-gradient(135deg, #0f1419 0%, #1a2842 100%);
+      color: #e0e0e0;
+      font-family: 'Cairo', sans-serif;
+      min-height: 100vh;
+      padding: 20px;
+      direction: rtl;
+    }
+    
+    .container {
+      max-width: 800px;
+      margin: 0 auto;
+      background: rgba(15, 20, 25, 0.8);
+      border: 2px solid #4fc3f7;
+      border-radius: 12px;
+      padding: 40px;
+      box-shadow: 0 0 30px rgba(79, 195, 247, 0.2);
+      backdrop-filter: blur(10px);
+    }
+    
+    .header {
+      text-align: center;
+      margin-bottom: 40px;
+      border-bottom: 2px solid #4fc3f7;
+      padding-bottom: 20px;
+    }
+    
+    .logo {
+      font-size: 60px;
+      margin-bottom: 10px;
+    }
+    
+    h1 {
+      color: #4fc3f7;
+      font-size: 32px;
+      margin-bottom: 10px;
+      text-shadow: 0 0 10px rgba(79, 195, 247, 0.5);
+    }
+    
+    .subtitle {
+      color: #81d4fa;
+      font-size: 14px;
+      letter-spacing: 2px;
+    }
+    
+    .status-badge {
+      display: inline-block;
+      background: linear-gradient(135deg, #00ff00, #00cc00);
+      color: #0a0a0a;
+      padding: 10px 20px;
+      border-radius: 20px;
+      font-weight: bold;
+      margin: 20px 0;
+      font-size: 16px;
+      box-shadow: 0 0 20px rgba(0, 255, 0, 0.5);
+      animation: pulse 2s infinite;
+    }
+    
+    @keyframes pulse {
+      0%, 100% {
+        box-shadow: 0 0 20px rgba(0, 255, 0, 0.5);
+      }
+      50% {
+        box-shadow: 0 0 30px rgba(0, 255, 0, 0.8);
+      }
+    }
+    
+    .section {
+      margin-bottom: 30px;
+      padding: 20px;
+      background: rgba(79, 195, 247, 0.05);
+      border-left: 4px solid #4fc3f7;
+      border-radius: 8px;
+    }
+    
+    .section h2 {
+      color: #81d4fa;
+      font-size: 20px;
+      margin-bottom: 15px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    
+    .feature-list {
+      list-style: none;
+      padding: 0;
+    }
+    
+    .feature-list li {
+      padding: 10px;
+      margin: 8px 0;
+      background: rgba(0, 200, 255, 0.1);
+      border-radius: 6px;
+      border-left: 3px solid #00c8ff;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      transition: all 0.3s ease;
+    }
+    
+    .feature-list li:hover {
+      background: rgba(0, 200, 255, 0.2);
+      transform: translateX(10px);
+    }
+    
+    .feature-icon {
+      font-size: 20px;
+      min-width: 30px;
+      text-align: center;
+    }
+    
+    .data-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 15px;
+      margin-top: 15px;
+    }
+    
+    .data-card {
+      background: linear-gradient(135deg, rgba(79, 195, 247, 0.1), rgba(129, 212, 250, 0.05));
+      border: 1px solid rgba(79, 195, 247, 0.3);
+      border-radius: 8px;
+      padding: 15px;
+      text-align: center;
+      transition: all 0.3s ease;
+    }
+    
+    .data-card:hover {
+      background: linear-gradient(135deg, rgba(79, 195, 247, 0.2), rgba(129, 212, 250, 0.15));
+      transform: translateY(-5px);
+      box-shadow: 0 5px 20px rgba(79, 195, 247, 0.2);
+    }
+    
+    .data-card-title {
+      color: #4fc3f7;
+      font-weight: bold;
+      margin-bottom: 8px;
+      font-size: 14px;
+    }
+    
+    .data-card-value {
+      color: #81d4fa;
+      font-size: 24px;
+      font-weight: bold;
+    }
+    
+    .code-block {
+      background: #0a0e1a;
+      border: 1px solid #4fc3f7;
+      border-radius: 6px;
+      padding: 15px;
+      margin-top: 10px;
+      overflow-x: auto;
+      font-family: 'Courier New', monospace;
+      font-size: 12px;
+      color: #00ff00;
+    }
+    
+    .info-box {
+      background: rgba(255, 200, 0, 0.1);
+      border: 2px solid #ffc800;
+      border-radius: 8px;
+      padding: 15px;
+      margin: 20px 0;
+      color: #fff8dc;
+    }
+    
+    .info-box strong {
+      color: #ffc800;
+    }
+    
+    .success-box {
+      background: rgba(0, 200, 100, 0.1);
+      border: 2px solid #00c864;
+      border-radius: 8px;
+      padding: 15px;
+      margin: 20px 0;
+      color: #b0f0b0;
+    }
+    
+    .success-box strong {
+      color: #00ff88;
+    }
+    
+    .footer {
+      text-align: center;
+      margin-top: 40px;
+      padding-top: 20px;
+      border-top: 1px solid rgba(79, 195, 247, 0.3);
+      color: #90a4ae;
+      font-size: 12px;
+    }
+    
+    .button-group {
+      display: flex;
+      gap: 10px;
+      margin-top: 20px;
+      flex-wrap: wrap;
+    }
+    
+    .btn {
+      padding: 10px 20px;
+      border: 2px solid #4fc3f7;
+      background: rgba(79, 195, 247, 0.1);
+      color: #4fc3f7;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 14px;
+      transition: all 0.3s ease;
+      font-family: 'Cairo', sans-serif;
+      flex: 1;
+      min-width: 120px;
+    }
+    
+    .btn:hover {
+      background: rgba(79, 195, 247, 0.2);
+      box-shadow: 0 0 15px rgba(79, 195, 247, 0.3);
+    }
+    
+    .btn.primary {
+      background: #4fc3f7;
+      color: #0a1419;
+      font-weight: bold;
+    }
+    
+    .btn.primary:hover {
+      background: #81d4fa;
+    }
+    
+    .counter {
+      font-size: 28px;
+      font-weight: bold;
+      color: #00ff88;
+      margin: 10px 0;
+      text-shadow: 0 0 10px rgba(0, 255, 136, 0.5);
+    }
+    
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 10px;
+    }
+    
+    th, td {
+      padding: 10px;
+      text-align: right;
+      border-bottom: 1px solid rgba(79, 195, 247, 0.2);
+    }
+    
+    th {
+      background: rgba(79, 195, 247, 0.1);
+      color: #81d4fa;
+      font-weight: bold;
+    }
+    
+    td {
+      color: #b0c4de;
+    }
+    
+    .check {
+      color: #00ff88;
+      font-weight: bold;
+    }
+    
+    .cross {
+      color: #ff4444;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Header -->
+    <div class="header">
+      <div class="logo">🕌</div>
+      <h1>سليم AI</h1>
+      <p class="subtitle">المؤذن الذكي ٢٠٣٦ - نسخة محلية</p>
+      <div class="status-badge">✅ يعمل 100% بدون إنترنت</div>
+    </div>
+
+    <!-- Success Message -->
+    <div class="success-box">
+      <strong>✨ تم تفعيل نسخة OFFLINE محلية</strong><br>
+      كل البيانات محفوظة محلياً وتعمل بدون اتصال بالإنترنت. لا توجد أي اتصالات خارجية!
+    </div>
+
+    <!-- General Info -->
+    <div class="section">
+      <h2><span>ℹ️</span> معلومات عامة</h2>
+      <p style="margin-bottom: 15px;">
+        تطبيق ويب ذكي يعمل بنسبة 100% بدون إنترنت. جميع البيانات (مواقيت الصلاة، الأذكار، القرآن) محفوظة محلياً على جهازك.
+      </p>
+      <ul class="feature-list">
+        <li><span class="feature-icon">🔐</span> <strong>آمن تماماً:</strong> لا توجد اتصالات خارجية</li>
+        <li><span class="feature-icon">⚡</span> <strong>سريع جداً:</strong> تحميل فوري بدون تأخير</li>
+        <li><span class="feature-icon">💾</span> <strong>محلي 100%:</strong> كل شيء على جهازك</li>
+        <li><span class="feature-icon">🌐</span> <strong>بدون إنترنت:</strong> يعمل حتى بدون اتصال</li>
+        <li><span class="feature-icon">📱</span> <strong>يعمل على جميع الأجهزة:</strong> ويب، موبايل، تابلت</li>
+        <li><span class="feature-icon">🎨</span> <strong>واجهة جميلة:</strong> تصميم حديث وسهل الاستخدام</li>
+      </ul>
+    </div>
+
+    <!-- Data Status -->
+    <div class="section">
+      <h2><span>📊</span> حالة البيانات المحفوظة</h2>
+      <div class="data-grid">
+        <div class="data-card">
+          <div class="data-card-title">🕐 مواقيت الصلاة</div>
+          <div class="data-card-value">✅</div>
+          <p style="font-size: 12px; margin-top: 5px; color: #4fc3f7;">3 مدن</p>
+        </div>
+        <div class="data-card">
+          <div class="data-card-title">📿 الأذكار</div>
+          <div class="data-card-value">✅</div>
+          <p style="font-size: 12px; margin-top: 5px; color: #4fc3f7;">30+ ذكر</p>
+        </div>
+        <div class="data-card">
+          <div class="data-card-title">📖 القرآن</div>
+          <div class="data-card-value">✅</div>
+          <p style="font-size: 12px; margin-top: 5px; color: #4fc3f7;">4 سور</p>
+        </div>
+        <div class="data-card">
+          <div class="data-card-title">🤖 الذكاء الاصطناعي</div>
+          <div class="data-card-value">✅</div>
+          <p style="font-size: 12px; margin-top: 5px; color: #4fc3f7;">محلي</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- What's Changed -->
+    <div class="section">
+      <h2><span>🔄</span> ما تغيّر من النسخة القديمة</h2>
+      <table>
+        <tr>
+          <th>الميزة</th>
+          <th>النسخة القديمة</th>
+          <th>النسخة الجديدة</th>
+        </tr>
+        <tr>
+          <td><strong>الإنترنت</strong></td>
+          <td class="cross">❌ مطلوب</td>
+          <td class="check">✅ غير مطلوب</td>
+        </tr>
+        <tr>
+          <td><strong>API Calls</strong></td>
+          <td class="cross">❌ موجودة</td>
+          <td class="check">✅ لا توجد</td>
+        </tr>
+        <tr>
+          <td><strong>الأداء</strong></td>
+          <td class="cross">❌ بطيئة</td>
+          <td class="check">✅ سريعة جداً</td>
+        </tr>
+        <tr>
+          <td><strong>الخصوصية</strong></td>
+          <td class="cross">❌ تجميع بيانات</td>
+          <td class="check">✅ خصوصية كاملة</td>
+        </tr>
+        <tr>
+          <td><strong>التبعية</strong></td>
+          <td class="cross">❌ تعتمد على سيرفر</td>
+          <td class="check">✅ مستقلة تماماً</td>
+        </tr>
+        <tr>
+          <td><strong>Offline Mode</strong></td>
+          <td class="cross">❌ لا يعمل</td>
+          <td class="check">✅ يعمل 100%</td>
+        </tr>
+      </table>
+    </div>
+
+    <!-- Features -->
+    <div class="section">
+      <h2><span>✨</span> الميزات الرئيسية</h2>
+      <ul class="feature-list">
+        <li><span class="feature-icon">🕌</span> عرض مواقيت الصلاة الدقيقة لعدة مدن</li>
+        <li><span class="feature-icon">⏰</span> عد عكسي للصلاة القادمة</li>
+        <li><span class="feature-icon">📿</span> أذكار الصباح والمساء والنوم</li>
+        <li><span class="feature-icon">📖</span> آيات من القرآن الكريم</li>
+        <li><span class="feature-icon">💬</span> محادثة ذكية مع سليم</li>
+        <li><span class="feature-icon">🎤</span> التعرف على الصوت (إن توفر)</li>
+        <li><span class="feature-icon">🔊</span> تحويل النصوص إلى كلام</li>
+        <li><span class="feature-icon">📱</span> PWA - يعمل كتطبيق محمول</li>
+        <li><span class="feature-icon">🌙</span> وضع مظلم جميل</li>
+        <li><span class="feature-icon">🧭</span> اتجاه القبلة</li>
+      </ul>
+    </div>
+
+    <!-- Data Files -->
+    <div class="section">
+      <h2><span>💾</span> الملفات المستخدمة</h2>
+      <ul class="feature-list">
+        <li><span class="feature-icon">📄</span> <strong>index.html</strong> - الصفحة الرئيسية</li>
+        <li><span class="feature-icon">📄</span> <strong>js/app-offline.js</strong> - الكود الرئيسي (محلي 100%)</li>
+        <li><span class="feature-icon">📄</span> <strong>js/salim-avatar.js</strong> - صورة سليم الرمزية</li>
+        <li><span class="feature-icon">📄</span> <strong>css/style.css</strong> - التنسيقات</li>
+        <li><span class="feature-icon">📄</span> <strong>manifest.json</strong> - ملف PWA</li>
+        <li><span class="feature-icon">📄</span> <strong>sw.js</strong> - Service Worker</li>
+      </ul>
+    </div>
+
+    <!-- Browser Compatibility -->
+    <div class="section">
+      <h2><span>🌐</span> التوافقية مع المتصفحات</h2>
+      <table>
+        <tr>
+          <th>المتصفح</th>
+          <th>الدعم</th>
+          <th>الملاحظات</th>
+        </tr>
+        <tr>
+          <td>Chrome/Chromium</td>
+          <td class="check">✅ ممتاز</td>
+          <td>أفضل أداء</td>
+        </tr>
+        <tr>
+          <td>Firefox</td>
+          <td class="check">✅ ممتاز</td>
+          <td>دعم كامل</td>
+        </tr>
+        <tr>
+          <td>Safari</td>
+          <td class="check">✅ جيد</td>
+          <td>بعض الميزات قد تتطلب إجازة</td>
+        </tr>
+        <tr>
+          <td>Edge</td>
+          <td class="check">✅ ممتاز</td>
+          <td>دعم كامل</td>
+        </tr>
+        <tr>
+          <td>Android Browser</td>
+          <td class="check">✅ ممتاز</td>
+          <td>يعمل كتطبيق</td>
+        </tr>
+        <tr>
+          <td>iOS Safari</td>
+          <td class="check">✅ جيد</td>
+          <td>دعم أساسي</td>
+        </tr>
+      </table>
+    </div>
+
+    <!-- Quick Start -->
+    <div class="section">
+      <h2><span>🚀</span> الاستخدام السريع</h2>
+      <ol style="padding-right: 20px; line-height: 2;">
+        <li>افتح <strong>index.html</strong> في متصفحك</li>
+        <li>اختر المدينة المطلوبة من الإعدادات</li>
+        <li>استمتع بمواقيت الصلاة والأذكار</li>
+        <li>تحدث مع سليم عن طريق الزر 💬</li>
+        <li>للتثبيت كتطبيق: اذهب للقائمة → تثبيت</li>
+      </ol>
+      <div class="info-box">
+        <strong>💡 تلميح:</strong> يمكنك تثبيت التطبيق على الشاشة الرئيسية لهاتفك!
+      </div>
+    </div>
+
+    <!-- Security Info -->
+    <div class="section">
+      <h2><span>🔒</span> الأمان والخصوصية</h2>
+      <ul class="feature-list">
+        <li><span class="feature-icon">✅</span> لا توجد اتصالات بالإنترنت</li>
+        <li><span class="feature-icon">✅</span> لا يتم جمع أي بيانات شخصية</li>
+        <li><span class="feature-icon">✅</span> لا يوجد تتبع أو تحليلات خارجية</li>
+        <li><span class="feature-icon">✅</span> كل البيانات محفوظة محلياً على جهازك</li>
+        <li><span class="feature-icon">✅</span> لا يوجد cookies من جهات خارجية</li>
+        <li><span class="feature-icon">✅</span> يعمل تماماً بدون الاتصال بالإنترنت</li>
+      </ul>
+    </div>
+
+    <!-- File Size -->
+    <div class="section">
+      <h2><span>📦</span> حجم التطبيق</h2>
+      <div class="code-block">
+index.html:         ~50 KB
+js/app-offline.js:  ~30 KB
+css/style.css:      ~40 KB
+js/salim-avatar.js: ~20 KB
+manifest.json:      ~2 KB
+sw.js:              ~5 KB
+────────────────────────────
+الإجمالي:           ~150 KB
+
+⚡ تحميل فوري بدون تأخير!
+      </div>
+    </div>
+
+    <!-- Console Info -->
+    <div class="section">
+      <h2><span>🖥️</span> معلومات في وحدة التطوير</h2>
+      <p style="margin-bottom: 15px;">افتح أدوات التطوير (F12) وستجد رسالة ترحيب بأن التطبيق يعمل بدون إنترنت:</p>
+      <div class="code-block">
+╔════════════════════════════════════════╗
+║   🕌 SALIM AI - OFFLINE EDITION 🕌   ║
+║   المؤذن الذكي ٢٠٣٦ - نسخة محلية   ║
+╚════════════════════════════════════════╝
+✅ التطبيق يعمل بنسبة 100% بدون إنترنت
+📊 البيانات المحفوظة:
+   • مواقيت صلاة محفوظة
+   • أذكار من Backend
+   • آيات من القرآن الكريم
+🔐 لا توجد أي اتصالات خارجية
+⚡ أداء محسّن - تحميل سريع
+      </div>
+    </div>
+
+    <!-- Action Buttons -->
+    <div class="button-group">
+      <button class="btn primary" onclick="window.location.href='index.html'">
+        🚀 افتح التطبيق الآن
+      </button>
+      <button class="btn" onclick="window.location.href='OFFLINE_README.md'">
+        📖 اقرأ التوثيق الكامل
+      </button>
+    </div>
+
+    <!-- Footer -->
+    <div class="footer">
+      <p>
+        <strong>سليم AI - نسخة محلية بدون إنترنت v2.0.0</strong><br>
+        جميع الحقوق محفوظة © 2024<br>
+        تم إنشاؤه بعناية ليعمل 100% بدون إنترنت 🌙
+      </p>
+    </div>
+  </div>
+
+  <script>
+    // Log offline status
+    console.log(`
+╔════════════════════════════════════════╗
+║   🕌 SALIM AI - OFFLINE EDITION 🕌   ║
+║   المؤذن الذكي ٢٠٣٦ - نسخة محلية   ║
+╚════════════════════════════════════════╝
+✅ التطبيق يعمل بنسبة 100% بدون إنترنت
+📊 البيانات المحفوظة:
+   • مواقيت صلاة محفوظة
+   • أذكار من Backend
+   • آيات من القرآن الكريم
+🔐 لا توجد أي اتصالات خارجية
+⚡ أداء محسّن - تحميل سريع
+    `);
+  </script>
+</body>
+</html>

@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>سليم AI - QR Code 📱</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            color: #fff;
+        }
+
+        .container {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(0, 212, 255, 0.1);
+            border-radius: 20px;
+            padding: 40px;
+            max-width: 500px;
+            text-align: center;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            animation: slideIn 0.5s ease-out;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .header {
+            margin-bottom: 30px;
+        }
+
+        .title {
+            font-size: 32px;
+            font-weight: bold;
+            color: #00d4ff;
+            margin-bottom: 10px;
+            text-shadow: 0 0 20px rgba(0, 212, 255, 0.3);
+        }
+
+        .subtitle {
+            font-size: 18px;
+            color: #00ffff;
+            margin-bottom: 5px;
+        }
+
+        .description {
+            font-size: 14px;
+            color: #aaa;
+            margin-top: 5px;
+        }
+
+        .qr-box {
+            background: white;
+            padding: 20px;
+            border-radius: 15px;
+            margin: 30px 0;
+            display: inline-block;
+            box-shadow: 0 10px 30px rgba(0, 212, 255, 0.2);
+            animation: glow 3s ease-in-out infinite;
+        }
+
+        @keyframes glow {
+            0%, 100% {
+                box-shadow: 0 10px 30px rgba(0, 212, 255, 0.2);
+            }
+            50% {
+                box-shadow: 0 10px 40px rgba(0, 212, 255, 0.4);
+            }
+        }
+
+        .qr-code {
+            width: 300px;
+            height: 300px;
+        }
+
+        .url-section {
+            background: rgba(0, 212, 255, 0.1);
+            border: 1px solid rgba(0, 212, 255, 0.2);
+            border-radius: 10px;
+            padding: 15px;
+            margin: 20px 0;
+            word-break: break-all;
+            font-size: 13px;
+            color: #00ffff;
+            font-family: monospace;
+            overflow-x: auto;
+        }
+
+        .buttons {
+            display: flex;
+            gap: 10px;
+            margin-top: 30px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        button {
+            flex: 1;
+            min-width: 140px;
+            padding: 12px 20px;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-transform: capitalize;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #00d4ff, #00ffff);
+            color: #000;
+            box-shadow: 0 5px 15px rgba(0, 212, 255, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(0, 212, 255, 0.5);
+        }
+
+        .btn-secondary {
+            background: rgba(0, 212, 255, 0.1);
+            color: #00d4ff;
+            border: 2px solid #00d4ff;
+        }
+
+        .btn-secondary:hover {
+            background: rgba(0, 212, 255, 0.2);
+            transform: translateY(-2px);
+        }
+
+        .features {
+            margin-top: 30px;
+            text-align: right;
+        }
+
+        .feature-item {
+            padding: 10px;
+            margin: 5px 0;
+            border-left: 3px solid #00d4ff;
+            border-radius: 5px;
+            background: rgba(0, 212, 255, 0.05);
+            text-align: right;
+            font-size: 14px;
+        }
+
+        .footer {
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid rgba(0, 212, 255, 0.1);
+            font-size: 12px;
+            color: #888;
+        }
+
+        .copy-btn {
+            background: rgba(0, 212, 255, 0.2);
+            border: 1px solid #00d4ff;
+            color: #00ffff;
+            padding: 8px 15px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 12px;
+            transition: all 0.3s;
+        }
+
+        .copy-btn:hover {
+            background: rgba(0, 212, 255, 0.3);
+        }
+
+        .toast {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: #4CAF50;
+            color: white;
+            padding: 15px 20px;
+            border-radius: 8px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+            opacity: 0;
+            animation: toastSlide 0.3s ease-out forwards;
+        }
+
+        @keyframes toastSlide {
+            from {
+                transform: translateX(400px);
+                opacity: 0;
+            }
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+
+        .install-section {
+            background: rgba(0, 255, 100, 0.1);
+            border: 2px solid rgba(0, 255, 100, 0.3);
+            border-radius: 10px;
+            padding: 15px;
+            margin: 20px 0;
+        }
+
+        .install-section h3 {
+            color: #00ff64;
+            margin-bottom: 10px;
+        }
+
+        .platform {
+            background: rgba(0, 212, 255, 0.05);
+            padding: 10px;
+            margin: 8px 0;
+            border-radius: 5px;
+            border-left: 3px solid #00ffff;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div class="title">🕌 سليم AI</div>
+            <div class="subtitle">المؤذن الذكي 2036</div>
+            <div class="description">تطبيق ذكي للصلاة والأذكار والقرآن</div>
+        </div>
+
+        <div class="qr-box">
+            <svg class="qr-code" id="qrcode"></svg>
+        </div>
+
+        <div class="url-section">
+            <div>الرابط المباشر:</div>
+            <div id="appUrl" style="margin-top: 10px;">جاري التحميل...</div>
+            <button class="copy-btn" onclick="copyToClipboard()">📋 نسخ الرابط</button>
+        </div>
+
+        <div class="install-section">
+            <h3>📱 تثبيت التطبيق</h3>
+            <div class="platform">
+                <strong>📲 على الهاتف:</strong> افتح الرابط وانقر "إضافة إلى الشاشة الرئيسية"
+            </div>
+            <div class="platform">
+                <strong>💻 على الحاسوب:</strong> افتح الرابط وانقر "تثبيت التطبيق"
+            </div>
+            <div class="platform">
+                <strong>🔄 بدون إنترنت:</strong> التطبيق يعمل بالكامل بدون اتصال
+            </div>
+        </div>
+
+        <div class="features">
+            <h3 style="margin-bottom: 15px; color: #00d4ff;">✨ الميزات</h3>
+            <div class="feature-item">🕌 مواقيت الصلاة الدقيقة</div>
+            <div class="feature-item">📿 أذكار إسلامية يومية</div>
+            <div class="feature-item">📖 القرآن الكريم كاملاً</div>
+            <div class="feature-item">💬 محادثة ذكية مع سليم</div>
+            <div class="feature-item">4D 🎨 صورة سليم المحسّنة</div>
+            <div class="feature-item">🎬 رسوم متحركة احترافية</div>
+            <div class="feature-item">⚙️ إعدادات متقدمة</div>
+            <div class="feature-item">📱 تطبيق ويب قابل للتثبيت</div>
+        </div>
+
+        <div class="buttons">
+            <button class="btn-primary" onclick="openApp()">🚀 فتح التطبيق</button>
+            <button class="btn-secondary" onclick="shareApp()">📤 مشاركة</button>
+        </div>
+
+        <div class="footer">
+            <p>✨ تم تطويره بعناية | سليم AI 2036</p>
+            <p>يعمل على جميع المتصفحات الحديثة 🌐</p>
+        </div>
+    </div>
+
+    <!-- QR Code Library -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+
+    <script>
+        // URL التطبيق
+        const APP_URL = 'https://salim-ai.netlify.app/index.html';
+        const GITHUB_URL = 'https://github.com'; // يمكن تحديثه لاحقاً
+
+        // إنشاء QR Code
+        function generateQRCode() {
+            const qrcodeElement = document.getElementById('qrcode');
+            qrcodeElement.innerHTML = ''; // مسح أي QR قديم
+
+            new QRCode(qrcodeElement, {
+                text: APP_URL,
+                width: 300,
+                height: 300,
+                colorDark: '#000000',
+                colorLight: '#ffffff',
+                correctLevel: QRCode.CorrectLevel.H
+            });
+
+            document.getElementById('appUrl').textContent = APP_URL;
+        }
+
+        // نسخ الرابط إلى الحافظة
+        function copyToClipboard() {
+            navigator.clipboard.writeText(APP_URL).then(() => {
+                showToast('✅ تم نسخ الرابط بنجاح!');
+            }).catch(err => {
+                console.error('خطأ في النسخ:', err);
+                showToast('❌ حدث خطأ في النسخ');
+            });
+        }
+
+        // فتح التطبيق
+        function openApp() {
+            window.location.href = APP_URL;
+        }
+
+        // مشاركة التطبيق
+        function shareApp() {
+            const shareData = {
+                title: 'سليم AI - المؤذن الذكي 2036',
+                text: 'تطبيق ذكي لمواقيت الصلاة والأذكار والقرآن مع صورة سليم 4D',
+                url: APP_URL
+            };
+
+            if (navigator.share) {
+                navigator.share(shareData).catch(err => console.error('خطأ في المشاركة:', err));
+            } else {
+                // البديل: نسخ الرابط
+                copyToClipboard();
+                showToast('📋 تم نسخ الرابط - شارك من الحافظة');
+            }
+        }
+
+        // إظهار Toast
+        function showToast(message) {
+            const toast = document.createElement('div');
+            toast.className = 'toast';
+            toast.textContent = message;
+            document.body.appendChild(toast);
+
+            setTimeout(() => {
+                toast.style.animation = 'toastSlide 0.3s ease-out reverse';
+                setTimeout(() => toast.remove(), 300);
+            }, 3000);
+        }
+
+        // تهيئة الصفحة
+        document.addEventListener('DOMContentLoaded', () => {
+            generateQRCode();
+            console.log('✅ صفحة QR جاهزة');
+            console.log('🔗 رابط التطبيق:', APP_URL);
+        });
+
+        // التحقق من توفر Web Share API
+        if (!navigator.share) {
+            console.log('⚠️ Web Share API غير متوفرة - سيتم استخدام النسخ بدلاً منها');
+        }
+    </script>
+</body>
+</html>

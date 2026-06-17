@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>سليم AI - المؤذن الذكي 2036</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/animations-enhanced.css">
+  <!-- PWA Manifest -->
+  <link rel="manifest" href="manifest.json">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#4fc3f7">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="سليم AI">
+</head>
+<body>
+
+  <!-- Splash Screen -->
+  <div id="splash" class="splash-screen">
+    <div class="splash-content">
+      <div class="splash-logo">🕌</div>
+      <h1 class="splash-title">سليم <span>AI</span></h1>
+      <p class="splash-sub">المؤذن الذكي ٢٠٣٦</p>
+      <div class="splash-loader">
+        <div class="loader-bar"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main App -->
+  <div id="app" class="app hidden">
+
+    <!-- Header -->
+    <header class="app-header">
+      <div class="header-left">
+        <span class="hijri-date" id="hijriDate">جاري التحميل...</span>
+      </div>
+      <div class="header-center">
+        <h2>سليم <span class="ai-badge">AI</span></h2>
+      </div>
+      <div class="header-right">
+        <button class="icon-btn" onclick="toggleSettings()">⚙️</button>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content">
+
+      <!-- Prayer Times Bar -->
+      <div class="prayer-bar">
+        <div class="next-prayer-card">
+          <div class="next-label">الصلاة القادمة</div>
+          <div class="next-name" id="nextPrayerName">الفجر</div>
+          <div class="countdown" id="countdown">--:--:--</div>
+        </div>
+        <div class="prayer-times-row">
+          <div class="prayer-item" id="pt-fajr">
+            <span class="p-name">الفجر</span>
+            <span class="p-time" id="t-fajr">--:--</span>
+          </div>
+          <div class="prayer-item" id="pt-dhuhr">
+            <span class="p-name">الظهر</span>
+            <span class="p-time" id="t-dhuhr">--:--</span>
+          </div>
+          <div class="prayer-item" id="pt-asr">
+            <span class="p-name">العصر</span>
+            <span class="p-time" id="t-asr">--:--</span>
+          </div>
+          <div class="prayer-item" id="pt-maghrib">
+            <span class="p-name">المغرب</span>
+            <span class="p-time" id="t-maghrib">--:--</span>
+          </div>
+          <div class="prayer-item" id="pt-isha">
+            <span class="p-name">العشاء</span>
+            <span class="p-time" id="t-isha">--:--</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Avatar Section -->
+      <div class="avatar-section">
+        <div class="avatar-glow"></div>
+        <div class="avatar-container" id="avatarContainer">
+          <!-- SVG Avatar -->
+          <svg id="salimAvatar" viewBox="0 0 200 340" xmlns="http://www.w3.org/2000/svg">
+            
+            <!-- Glow effect -->
+            <defs>
+              <radialGradient id="glowGrad" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" style="stop-color:#4fc3f7;stop-opacity:0.3"/>
+                <stop offset="100%" style="stop-color:#4fc3f7;stop-opacity:0"/>
+              </radialGradient>
+              <filter id="softGlow">
+                <feGaussianBlur stdDeviation="3" result="blur"/>
+                <feComposite in="SourceGraphic" in2="blur" operator="over"/>
+              </filter>
+              <linearGradient id="jellabyaGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" style="stop-color:#ffffff;stop-opacity:1"/>
+                <stop offset="100%" style="stop-color:#e8f4fd;stop-opacity:1"/>
+              </linearGradient>
+              <linearGradient id="skinGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" style="stop-color:#FDBCB4"/>
+                <stop offset="100%" style="stop-color:#F4956A"/>
+              </linearGradient>
+            </defs>
+
+            <!-- Background glow circle -->
+            <ellipse cx="100" cy="200" rx="85" ry="130" fill="url(#glowGrad)"/>
+
+            <!-- ===== JELLABIYA (جلبية بيضاء) ===== -->
+            <!-- Body -->
+            <path d="M45 160 Q40 180 38 220 Q36 260 35 310 Q60 315 100 315 Q140 315 165 310 Q164 260 162 220 Q160 180 155 160 Q140 155 130 152 L100 158 L70 152 Q60 155 45 160Z" 
+                  fill="url(#jellabyaGrad)" stroke="#d0e8f5" stroke-width="1"/>
+            
+            <!-- Collar/Neck area -->
+            <path d="M82 152 Q90 160 100 162 Q110 160 118 152" 
+                  fill="none" stroke="#c8dff0" stroke-width="1.5"/>
+            
+            <!-- Jellabiya front line (زرار) -->
+            <line x1="100" y1="162" x2="100" y2="290" stroke="#d0e8f5" stroke-width="1" stroke-dasharray="3,4"/>
+            
+            <!-- Jellabiya subtle fold lines -->
+            <path d="M55 180 Q70 175 80 178" fill="none" stroke="#ddeef8" stroke-width="0.8" opacity="0.6"/>
+            <path d="M145 180 Q130 175 120 178" fill="none" stroke="#ddeef8" stroke-width="0.8" opacity="0.6"/>
+            <path d="M45 230 Q65 225 78 228" fill="none" stroke="#ddeef8" stroke-width="0.8" opacity="0.5"/>
+            <path d="M155 230 Q135 225 122 228" fill="none" stroke="#ddeef8" stroke-width="0.8" opacity="0.5"/>
+
+            <!-- Sleeves -->
+            <path d="M45 160 Q30 165 20 175 Q15 185 18 195 Q22 200 30 198 Q38 196 45 185 Q45 170 45 160Z" 
+                  fill="url(#jellabyaGrad)" stroke="#d0e8f5" stroke-width="1"/>
+            <path d="M155 160 Q170 165 180 175 Q185 185 182 195 Q178 200 170 198 Q162 196 155 185 Q155 170 155 160Z" 
+                  fill="url(#jellabyaGrad)" stroke="#d0e8f5" stroke-width="1"/>
+
+            <!-- ===== HANDS ===== -->
+            <!-- Left hand -->
+            <ellipse cx="19" cy="202" rx="8" ry="6" fill="url(#skinGrad)"/>
+            <!-- Right hand -->
+            <ellipse cx="181" cy="202" rx="8" ry="6" fill="url(#skinGrad)"/>
+
+            <!-- ===== NECK ===== -->
+            <rect x="87" y="130" width="26" height="28" rx="8" fill="url(#skinGrad)"/>
+
+            <!-- ===== HEAD ===== -->
+            <!-- Head shape -->
+            <ellipse cx="100" cy="100" rx="48" ry="52" fill="url(#skinGrad)"/>
+            
+            <!-- Ear left -->
+            <ellipse cx="52" cy="103" rx="8" ry="10" fill="#F4956A"/>
+            <ellipse cx="52" cy="103" rx="5" ry="7" fill="#FDBCB4"/>
+            
+            <!-- Ear right -->
+            <ellipse cx="148" cy="103" rx="8" ry="10" fill="#F4956A"/>
+            <ellipse cx="148" cy="103" rx="5" ry="7" fill="#FDBCB4"/>
+
+            <!-- ===== HAIR (مجعد) ===== -->
+            <g id="hair">
+              <!-- Base hair -->
+              <ellipse cx="100" cy="62" rx="48" ry="28" fill="#5D3A1A"/>
+              <!-- Curly hair top -->
+              <circle cx="70" cy="52" r="14" fill="#6B4423"/>
+              <circle cx="85" cy="44" r="13" fill="#5D3A1A"/>
+              <circle cx="100" cy="42" r="14" fill="#6B4423"/>
+              <circle cx="115" cy="44" r="13" fill="#5D3A1A"/>
+              <circle cx="130" cy="52" r="14" fill="#6B4423"/>
+              <!-- Extra curls -->
+              <circle cx="60" cy="62" r="11" fill="#5D3A1A"/>
+              <circle cx="140" cy="62" r="11" fill="#6B4423"/>
+              <circle cx="75" cy="56" r="9" fill="#7B5433"/>
+              <circle cx="125" cy="56" r="9" fill="#7B5433"/>
+              <circle cx="100" cy="50" r="10" fill="#7B5433"/>
+              <!-- Sideburns -->
+              <ellipse cx="57" cy="80" rx="8" ry="12" fill="#5D3A1A"/>
+              <ellipse cx="143" cy="80" rx="8" ry="12" fill="#5D3A1A"/>
+            </g>
+
+            <!-- ===== FACE FEATURES ===== -->
+            <!-- Eyebrows -->
+            <path d="M68 83 Q78 79 88 82" fill="none" stroke="#4A2C0A" stroke-width="3" stroke-linecap="round"/>
+            <path d="M112 82 Q122 79 132 83" fill="none" stroke="#4A2C0A" stroke-width="3" stroke-linecap="round"/>
+
+            <!-- Eyes -->
+            <g id="eyes">
+              <!-- Left eye white -->
+              <ellipse cx="78" cy="95" rx="13" ry="11" fill="white"/>
+              <!-- Left iris -->
+              <circle cx="78" cy="96" r="7" fill="#4A2C0A"/>
+              <!-- Left pupil -->
+              <circle cx="79" cy="96" r="4" fill="#1a0a00"/>
+              <!-- Left eye shine -->
+              <circle cx="81" cy="93" r="2" fill="white"/>
+              <!-- Left eyelid -->
+              <path d="M65 93 Q78 86 91 93" fill="none" stroke="#c87a5a" stroke-width="1.5"/>
+              
+              <!-- Right eye white -->
+              <ellipse cx="122" cy="95" rx="13" ry="11" fill="white"/>
+              <!-- Right iris -->
+              <circle cx="122" cy="96" r="7" fill="#4A2C0A"/>
+              <!-- Right pupil -->
+              <circle cx="123" cy="96" r="4" fill="#1a0a00"/>
+              <!-- Right eye shine -->
+              <circle cx="125" cy="93" r="2" fill="white"/>
+              <!-- Right eyelid -->
+              <path d="M109 93 Q122 86 135 93" fill="none" stroke="#c87a5a" stroke-width="1.5"/>
+            </g>
+
+            <!-- Blink layer (hidden by default) -->
+            <g id="blinkLayer" opacity="0">
+              <ellipse cx="78" cy="95" rx="13" ry="5" fill="#FDBCB4"/>
+              <ellipse cx="122" cy="95" rx="13" ry="5" fill="#FDBCB4"/>
+            </g>
+
+            <!-- Nose -->
+            <path d="M96 108 Q93 118 90 121 Q95 124 100 123 Q105 124 110 121 Q107 118 104 108" 
+                  fill="#F08060" opacity="0.5"/>
+            <circle cx="92" cy="120" r="4" fill="#E8856A" opacity="0.6"/>
+            <circle cx="108" cy="120" r="4" fill="#E8856A" opacity="0.6"/>
+
+            <!-- Cheeks (blush) -->
+            <ellipse cx="62" cy="112" rx="12" ry="8" fill="#FFB4A0" opacity="0.4"/>
+            <ellipse cx="138" cy="112" rx="12" ry="8" fill="#FFB4A0" opacity="0.4"/>
+
+            <!-- Mouth -->
+            <g id="mouth">
+              <!-- Default smile -->
+              <g id="mouthSmile">
+                <path d="M84 133 Q100 143 116 133" fill="none" stroke="#C0604A" stroke-width="2.5" stroke-linecap="round"/>
+                <path d="M84 133 Q100 145 116 133" fill="#FF8070" opacity="0.3"/>
+              </g>
+              <!-- Speaking mouth (hidden) -->
+              <g id="mouthSpeak" opacity="0">
+                <ellipse cx="100" cy="137" rx="14" ry="8" fill="#8B1A1A"/>
+                <path d="M86 133 Q100 130 114 133" fill="#FF9080"/>
+                <ellipse cx="100" cy="139" rx="10" ry="4" fill="#FF6060" opacity="0.5"/>
+              </g>
+            </g>
+
+            <!-- AI Indicator (glowing dot) -->
+            <circle cx="155" cy="55" r="6" fill="#4fc3f7" opacity="0.9">
+              <animate attributeName="opacity" values="0.9;0.3;0.9" dur="2s" repeatCount="indefinite"/>
+              <animate attributeName="r" values="6;8;6" dur="2s" repeatCount="indefinite"/>
+            </circle>
+            <circle cx="155" cy="55" r="3" fill="white"/>
+
+            <!-- Name tag -->
+            <rect x="60" y="318" width="80" height="20" rx="10" fill="#1a3a5c" opacity="0.8"/>
+            <text x="100" y="332" text-anchor="middle" fill="white" font-family="Cairo" font-size="9" font-weight="700">سليم AI ✨</text>
+
+          </svg>
+
+          <!-- Speaking waves -->
+          <div class="speak-waves" id="speakWaves">
+            <div class="wave w1"></div>
+            <div class="wave w2"></div>
+            <div class="wave w3"></div>
+          </div>
+        </div>
+
+        <!-- Avatar speech bubble -->
+        <div class="speech-bubble" id="speechBubble">
+          <p id="speechText">أهلاً! أنا سليم، مساعدك الذكي 🌙</p>
+        </div>
+      </div>
+
+      <!-- Action Buttons -->
+      <div class="action-grid">
+        <button class="action-btn primary" onclick="salimSpeak('azan')">
+          <span class="btn-icon">🕌</span>
+          <span class="btn-label">اسمع الأذان</span>
+        </button>
+        <button class="action-btn" onclick="salimSpeak('times')">
+          <span class="btn-icon">🕐</span>
+          <span class="btn-label">مواقيت الصلاة</span>
+        </button>
+        <button class="action-btn" onclick="salimSpeak('azkar')">
+          <span class="btn-icon">📿</span>
+          <span class="btn-label">أذكار الصباح</span>
+        </button>
+        <button class="action-btn" onclick="salimSpeak('quran')">
+          <span class="btn-icon">📖</span>
+          <span class="btn-label">القرآن الكريم</span>
+        </button>
+        <button class="action-btn" onclick="salimSpeak('qibla')">
+          <span class="btn-icon">🧭</span>
+          <span class="btn-label">اتجاه القبلة</span>
+        </button>
+        <button class="action-btn" onclick="openChat()">
+          <span class="btn-icon">💬</span>
+          <span class="btn-label">تحدث مع سليم</span>
+        </button>
+      </div>
+
+    </main>
+
+    <!-- Bottom Navigation -->
+    <nav class="bottom-nav">
+      <button class="nav-btn active" onclick="switchTab('home')">
+        <span>🏠</span><small>الرئيسية</small>
+      </button>
+      <button class="nav-btn" onclick="switchTab('prayer')">
+        <span>🕌</span><small>الصلاة</small>
+      </button>
+      <button class="nav-btn" onclick="switchTab('azkar')">
+        <span>📿</span><small>الأذكار</small>
+      </button>
+      <button class="nav-btn" onclick="switchTab('quran')">
+        <span>📖</span><small>القرآن</small>
+      </button>
+      <button class="nav-btn" onclick="switchTab('salim')">
+        <span>🤖</span><small>سليم AI</small>
+      </button>
+    </nav>
+
+  </div>
+
+  <!-- Chat Modal -->
+  <div id="chatModal" class="modal hidden">
+    <div class="modal-content">
+      <div class="modal-header">
+        <button class="close-btn" onclick="closeChat()">✕</button>
+        <h3>تحدث مع سليم AI</h3>
+        <div class="avatar-mini">
+          <svg viewBox="0 0 60 80" width="50">
+            <ellipse cx="30" cy="25" rx="18" ry="20" fill="#FDBCB4"/>
+            <circle cx="22" cy="16" r="6" fill="#5D3A1A"/>
+            <circle cx="30" cy="12" r="7" fill="#6B4423"/>
+            <circle cx="38" cy="16" r="6" fill="#5D3A1A"/>
+            <circle cx="18" cy="22" r="5" fill="#5D3A1A"/>
+            <circle cx="42" cy="22" r="5" fill="#6B4423"/>
+            <circle cx="22" cy="28" r="5" fill="white"/>
+            <circle cx="22" cy="28" r="3" fill="#4A2C0A"/>
+            <circle cx="38" cy="28" r="5" fill="white"/>
+            <circle cx="38" cy="28" r="3" fill="#4A2C0A"/>
+            <path d="M22 36 Q30 41 38 36" fill="none" stroke="#C0604A" stroke-width="2" stroke-linecap="round"/>
+            <path d="M12 45 Q15 42 20 41 L30 43 L40 41 Q45 42 48 45 Q50 60 50 75 Q40 78 30 78 Q20 78 10 75 Q10 60 12 45Z" fill="white" stroke="#d0e8f5" stroke-width="1"/>
+          </svg>
+        </div>
+      </div>
+      <div class="chat-messages" id="chatMessages">
+        <div class="msg salim-msg">
+          <p>السلام عليكم! أنا سليم، كيف أقدر أساعدك اليوم؟ 🌙</p>
+        </div>
+      </div>
+      <div class="chat-input-area">
+        <button class="voice-btn" id="voiceBtn" onclick="toggleVoiceInput()">🎤</button>
+        <input type="text" id="chatInput" placeholder="اكتب رسالتك..." onkeypress="if(event.key==='Enter') sendMessage()">
+        <button class="send-btn" onclick="sendMessage()">↑</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Settings Panel -->
+  <div id="settingsPanel" class="settings-panel hidden">
+    <div class="settings-content">
+      <div class="settings-header">
+        <button onclick="toggleSettings()">✕</button>
+        <h3>الإعدادات</h3>
+      </div>
+      <div class="settings-body">
+        <div class="setting-item">
+          <label>المنطقة الزمنية</label>
+          <select id="citySelect" onchange="changeCity()">
+            <option value="cairo">القاهرة</option>
+            <option value="mecca">مكة المكرمة</option>
+            <option value="riyadh">الرياض</option>
+            <option value="dubai">دبي</option>
+            <option value="baghdad">بغداد</option>
+          </select>
+        </div>
+        <div class="setting-item">
+          <label>صوت الأذان</label>
+          <select id="azanVoice">
+            <option value="default">الأذان الافتراضي</option>
+            <option value="makkah">أذان مكة</option>
+            <option value="madinah">أذان المدينة</option>
+          </select>
+        </div>
+        <div class="setting-item toggle-item">
+          <label>تنبيهات الصلاة</label>
+          <div class="toggle" id="notifToggle" onclick="this.classList.toggle('on')"></div>
+        </div>
+        <div class="setting-item toggle-item">
+          <label>الوضع الليلي</label>
+          <div class="toggle on" id="darkToggle" onclick="toggleTheme()"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/salim-avatar-enhanced.js"></script>
+  <!-- 🚀 PWA Service Worker Registration -->
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('sw-enhanced.js')
+          .then(registration => {
+            console.log('✅ Service Worker تم تسجيله بنجاح:', registration);
+            console.log('🌐 التطبيق جاهز للعمل بدون إنترنت!');
+          })
+          .catch(error => {
+            console.error('❌ خطأ في تسجيل Service Worker:', error);
+          });
+      });
+    }
+  </script>
+
+  <!-- 🔔 PWA Install Prompt Handler -->
+  <script>
+    let deferredPrompt;
+    
+    window.addEventListener('beforeinstallprompt', (e) => {
+      e.preventDefault();
+      deferredPrompt = e;
+      console.log('📱 يمكن تثبيت التطبيق!');
+      
+      // إظهار زر التثبيت
+      const installBtn = document.getElementById('install-btn');
+      if (installBtn) {
+        installBtn.style.display = 'flex';
+      }
+    });
+
+    window.addEventListener('appinstalled', () => {
+      console.log('🎉 تم تثبيت التطبيق بنجاح!');
+      deferredPrompt = null;
+      const installBtn = document.getElementById('install-btn');
+      if (installBtn) {
+        installBtn.style.display = 'none';
+      }
+    });
+
+    // دالة لتثبيت التطبيق
+    function installApp() {
+      if (deferredPrompt) {
+        deferredPrompt.prompt();
+        deferredPrompt.userChoice.then((choiceResult) => {
+          if (choiceResult.outcome === 'accepted') {
+            console.log('✅ تم قبول التثبيت');
+          } else {
+            console.log('❌ تم رفض التثبيت');
+          }
+          deferredPrompt = null;
+        });
+      }
+    }
+  </script>
+</body>
+</html>
